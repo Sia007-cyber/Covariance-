@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>ماتریس کوواریانس، مقادیر و بردارهای ویژه و الگوریتم PCA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=STIX+Two+Text:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true"></div>
+
+    <main
+      class="deck"
+      id="deck"
+      role="main"
+      aria-roledescription="presentation"
+    >
+      <!-- SLIDE 1 — عنوان -->
+      <section class="slide" data-index="0" aria-label="اسلاید ۱: عنوان">
+        <div class="slide-inner">
+          <p class="eyebrow" data-d>ارائه‌ی درس جبر خطی</p>
+          <h1 class="big" data-d>
+            ماتریس کوواریانس، مقادیر و بردارهای ویژه و
+            <span class="accent">الگوریتم PCA</span>
+          </h1>
+          <p class="subtitle" data-d>
+            چطور ۱۰۰ ویژگی را به ۳ ویژگی فشرده کنیم، بدون اینکه چیز مهمی از دست
+            برود؟
+          </p>
+
+          <div class="meta-block" data-d>
+            <div class="meta-row">
+              <span class="meta-label">دانشجو</span>
+              <span class="meta-value">علیرضا نوربخش</span>
+            </div>
+            <div class="meta-sep"></div>
+            <div class="meta-row">
+              <span class="meta-label">استاد</span>
+              <span class="meta-value">دکتر علی ولیزاده</span>
+            </div>
+            <div class="meta-sep"></div>
+            <div class="meta-row">
+              <span class="meta-value">دانشگاه اصفهان</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2 — نقشه‌ی راه -->
+      <section class="slide" data-index="1" aria-label="اسلاید ۲: نقشه‌ی راه">
+        <div class="slide-inner">
+          <p class="eyebrow" data-d>نقشه‌ی راه</p>
+          <h2 class="title" data-d>در این ارائه چه می‌بینیم؟</h2>
+          <p class="lead" data-d>
+            همه‌ی مفاهیم را روی <span class="hl-o">یک مثال کوچک</span> (۵
+            دانشجو، ۲ ویژگی) از اول تا آخر دنبال می‌کنیم تا هر عدد قابل‌چک‌کردن
+            باشد.
+          </p>
+
+          <div class="step-list">
+            <div class="step-item" data-d>
+              <div class="snum">۱</div>
+              <p>
+                <b>ابزارهای آماری:</b> میانگین، واریانس، کوواریانس و ماتریس
+                کوواریانس
+              </p>
+            </div>
+            <div class="step-item" data-d>
+              <div class="snum">۲</div>
+              <p>
+                <b>مقدار ویژه و بردار ویژه:</b> تعریف، شکل هندسی و روش محاسبه
+              </p>
+            </div>
+            <div class="step-item" data-d>
+              <div class="snum">۳</div>
+              <p><b>الگوریتم PCA:</b> ایده، ۵ قدم و اجرای کامل روی مثال</p>
+            </div>
+            <div class="step-item" data-d>
+              <div class="snum">۴</div>
+              <p>
+                <b>نکته‌ها:</b> انتخاب تعداد مؤلفه‌ها، محدودیت‌ها و کاربردها
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3 — چرا PCA؟ -->
+      <section class="slide" data-index="2" aria-label="اسلاید ۳: چرا PCA؟">
+        <div class="slide-inner">
+          <p class="eyebrow" data-d>مسئله</p>
+          <h2 class="title" data-d>چرا باید داده را فشرده کنیم؟</h2>
+
+          <div class="grid3">
+            <div class="card ex" data-d>
+              <span class="badge">مثال ۱: عکس</span>
+              <p>
+                یک عکس ۱۰۰۰×۱۰۰۰ پیکسلی یعنی <b>یک میلیون</b> عدد. هر پیکسل یک
+                ویژگی است، در حالی که پیکسل‌های کنار هم تقریباً یک رنگ‌اند.
+              </p>
+            </div>
+            <div class="card ex" data-d>
+              <span class="badge">مثال ۲: پیشنهاد فیلم</span>
+              <p>
+                هزاران فیلم یعنی هزاران ستون. اما سلیقه‌ی آدم‌ها در چند الگوی
+                کلی (اکشن، کمدی، ...) خلاصه می‌شود.
+              </p>
+            </div>
+            <div class="card ex" data-d>
+              <span class="badge">مثال ۳: حسگرها</span>
+              <p>
+                ۵۰ حسگر دما در یک ساختمان؛ بیشترشان تقریباً یک عدد را نشان
+                می‌دهند، یعنی اطلاعات <b>تکراری</b> ذخیره می‌کنیم.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="card def"
+            data-d
+            style="max-width: 1100px; margin: 20px auto 0"
+          >
+            <span class="badge">تعریف</span>
+            <p>
+              <b>بُعد داده</b> یعنی تعداد ویژگی‌ها (ستون‌ها).
+              <b>کاهش بُعد</b> یعنی ویژگی‌های زیاد را با تعداد کمتری ویژگی جدید
+              جایگزین کنیم که بیشترین اطلاعات را نگه دارند.
+            </p>
+          </div>
+
+          <div class="key" data-d>
+            بیشتر ستون‌ها اطلاعات تکراری دارند؛ PCA تکرارها را حذف می‌کند
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4 — داده‌ی مثال -->
+      <section class="slide" data-index="3" aria-label="اسلاید ۴: داده‌ی مثال">
+        <div class="slide-inner">
+          <p class="eyebrow" data-d>مثال ثابت ما</p>
+          <h2 class="title" data-d>۵ دانشجو، ۲ ویژگی</h2>
+
+          <div class="grid2" style="align-items: center">
+            <div data-d>
+              <table class="data">
+                <tr>
+                  <th>دانشجو</th>
+                  <th>ساعت مطالعه (x)</th>
+                  <th>نمره (y)</th>
+                </tr>
+                <tr>
+                  <td>1</td>
+                  <td>2</td>
+                  <td>4</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>3</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>4</td>
+                  <td>6</td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td>5</td>
+                  <td>5</td>
+                </tr>
+                <tr>
+                  <td>5</td>
+                  <td>6</td>
+                  <td>7</td>
+                </tr>
+              </table>
+            </div>
+
+            <div class="plot" data-d>
+              <svg
+                viewBox="0 0 400 320"
+                role="img"
+                aria-label="نمودار پراکندگی ۵ دانشجو"
+              >
+                <!-- grid -->
+                <g class="p-grid">
+                  <line x1="40" y1="220" x2="380" y2="220" />
+                  <line x1="40" y1="160" x2="380" y2="160" />
+                  <line x1="40" y1="100" x2="380" y2="100" />
+                  <line x1="40" y1="40" x2="380" y2="40" />
+                  <line x1="125" y1="40" x2="125" y2="280" />
+                  <line x1="210" y1="40" x2="210" y2="280" />
+                  <line x1="295" y1="40" x2="295" y2="280" />
+                  <line x1="380" y1="40" x2="380" y2="280" />
+                </g>
+                <!-- axes -->
+                <line class="p-axis" x1="40" y1="280" x2="380" y2="280" />
+                <line class="p-axis" x1="40" y1="280" x2="40" y2="40" />
+                <!-- tick labels -->
+                <g text-anchor="middle">
+                  <text x="40" y="298">0</text>
+                  <text x="125" y="298">2</text>
+                  <text x="210" y="298">4</text>
+                  <text x="295" y="298">6</text>
+                  <text x="380" y="298">8</text>
+                </g>
+                <g text-anchor="end">
+                  <text x="32" y="284">0</text>
+                  <text x="32" y="224">2</text>
+                  <text x="32" y="164">4</text>
+                  <text x="32" y="104">6</text>
+                  <text x="32" y="44">8</text>
+                </g>
+                <text x="210" y="316" text-anchor="middle">
+                  ساعت مطالعه (x)
+                </text>
+                <text
+                  transform="translate(12 160) rotate(-90)"
+                  text-anchor="middle"
+                >
+                  نمره (y)
+                </text>
+                <!-- points: (2,4) (3,3) (4,6) (5,5) (6,7) -->
+                <circle class="p-pt" cx="125" cy="160" r="7" />
+                <circle class="p-pt" cx="167.5" cy="190" r="7" />
+                <circle class="p-pt" cx="210" cy="100" r="7" />
+                <circle class="p-pt" cx="252.5" cy="130" r="7" />
+                <circle class="p-pt" cx="295" cy="70" r="7" />
+                <g
+                  text-anchor="middle"
+                  style="fill: #fff; font-size: 10px; font-weight: 700"
+                >
+                  <text x="125" y="164" style="fill: #fff">1</text>
+                  <text x="167.5" y="194" style="fill: #fff">2</text>
+                  <text x="210" y="104" style="fill: #fff">3</text>
+                  <text x="252.5" y="134" style="fill: #fff">4</text>
+                  <text x="295" y="74" style="fill: #fff">5</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div
+            class="card def"
+            data-d
+            style="max-width: 1100px; margin: 20px auto 0"
+          >
+            <span class="badge">تعریف</span>
+            <p>
+              هر دانشجو یک <b>نمونه</b> (سطر) است و هر ستون یک <b>ویژگی</b>. این
+              داده یک <b>ماتریس داده‌ی ۵×۲</b> است: ۵ نمونه و ۲ ویژگی.
+            </p>
+          </div>
+
+          <div class="key" data-d>
+            آیا می‌شود این ۲ ستون را با ۱ ستون جایگزین کرد؟
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5 — میانگین -->
+      <section class="slide" data-index="4" aria-label="اسلاید ۵: میانگین">
+        <div class="slide-inner">
+          <p class="eyebrow" data-d>بخش ۱ · ابزارهای آماری</p>
+          <h2 class="title" data-d>میانگین</h2>
+
+          <div
+            class="card def"
+            data-d
+            style="max-width: 900px; margin: 14px auto 0"
+          >
+            <span class="badge">تعریف</span>
+            <p>
+              <b>میانگین</b> یعنی مجموع مقدارها تقسیم بر تعدادشان؛ عددی که داده
+              حول آن قرار دارد، مثل «مرکز ثقل» داده.
+            </p>
+          </div>
+
+          <div class="math" data-d>x&#772; = (1/n) · Σ x<sub>i</sub></div>
+
+          <div class="calc">
+            <div data-s>
+              x&#772; = (2 + 3 + 4 + 5 + 6) / 5 = 20 / 5 =
+              <span class="res">4</span>
+            </div>
+            <div data-s>
+              y&#772; = (4 + 3 + 6 + 5 + 7) / 5 = 25 / 5 =
+              <span class="res">5</span>
+            </div>
+          </div>
+
+          <div
+            class="card note"
+            data-s
+            style="max-width: 900px; margin: 18px auto 0"
+          >
+            <span class="badge">نکته</span>
+            <p>
+              زوج <span class="im">(x&#772;, y&#772;) = (4, 5)</span> را
+              <b>بردار میانگین</b> می‌نامیم؛ مرکز ابر نقاط روی نمودار است.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6 — مرکز کردن داده -->
+      <section
+        class="slide"
+        data-index="5"
+        aria-label="اسلاید ۶: مرکز کردن داده"
+      >
+        <div class="slide-inner">
+          <p class="eyebrow" data-d>بخش ۱ · ابزارهای آماری</p>
+          <h2 class="title" data-d>مرکز کردن داده</h2>
+
+          <div
+            class="card def"
+            data-d
+            style="max-width: 900px; margin: 14px auto 0"
+          >
+            <span class="badge">تعریف</span>
+            <p>
+              <b>مرکز کردن</b> یعنی میانگین را از هر مقدار کم کنیم تا مرکز داده
+              بیفتد روی صفر. فقط «پراکندگی حول مرکز» می‌ماند، نه اینکه داده کجا
+              نشسته است.
+            </p>
+          </div>
+
+          <table class="data" data-d>
+            <tr>
+              <th>دانشجو</th>
+              <th>x</th>
+              <th>x − 4</th>
+              <th>y</th>
+              <th>y − 5</th>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>2</td>
+              <td class="hl">−2</td>
+              <td>4</td>
+              <td class="hl">−1</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>3</td>
+              <td class="hl">−1</td>
+              <td>3</td>
+              <td class="hl">−2</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>4</td>
+              <td class="hl">0</td>
+              <td>6</td>
+              <td class="hl">1</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>5</td>
+              <td class="hl">1</td>
+              <td>5</td>
+              <td class="hl">0</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>6</td>
+              <td class="hl">2</td>
+              <td>7</td>
+              <td class="hl">2</td>
+            </tr>
+          </table>
+
+          <div
+            class="card note"
+            data-s
+            style="max-width: 900px; margin: 18px auto 0"
+          >
+            <span class="badge">چک کردن</span>
+            <p>
+              بعد از مرکز کردن، میانگین هر ستون صفر است:
+              <span class="im">(−2) + (−1) + 0 + 1 + 2 = 0</span> ✓
+            </p>
+          </div>
+
+          <div
+            class="card ex"
+            data-s
+            style="max-width: 900px; margin: 14px auto 0"
+          >
+            <span class="badge">چرا لازم است؟</span>
+            <p>
+              واریانس و کوواریانس همه «حول میانگین» تعریف می‌شوند. اگر داده مرکز
+              نشده باشد، PCA به‌جای جهت پراکندگی، به جایی که داده نشسته اشاره
+              می‌کند.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== NEXT SLIDES GO HERE ===== -->
+    </main>
+
+    <div class="chrome">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="brand">PCA <span>·</span> جبر خطی</div>
+      <div class="kbd-hint">
+        <kbd>Space</kbd> / <kbd>↓</kbd> جلو &nbsp; <kbd>↑</kbd> عقب &nbsp;
+        <kbd>F</kbd> تمام‌صفحه
+      </div>
+      <div class="counter">
+        <b id="curNum">۱</b> / <span id="totalNum">۶</span>
+      </div>
+      <div class="dots" id="dots"></div>
+      <div class="navbtns">
+        <button class="navbtn" id="prevBtn" aria-label="قبلی">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </button>
+        <button class="navbtn" id="nextBtn" aria-label="بعدی">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

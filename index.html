@@ -773,6 +773,703 @@
           </p>
         </div>
       </section>
+      <!-- SLIDE 11 — ماتریس به‌عنوان تبدیل -->
+      <section
+        class="slide"
+        data-index="10"
+        aria-label="اسلاید ۱۱: ماتریس به‌عنوان تبدیل"
+      >
+        <div class="slide-inner">
+          <p class="eyebrow" data-d>بخش ۲ · مقدار ویژه و بردار ویژه</p>
+          <h2 class="title" data-d>ماتریس مثل یک «تبدیل» است</h2>
+
+          <div
+            class="card def"
+            data-d
+            style="max-width: 900px; margin: 10px auto 0"
+          >
+            <span class="badge">تعریف</span>
+            <p>
+              <b>بردار</b> یک فلش با جهت و طول مشخص است، مثل
+              <span class="im">(1, 0)</span>. وقتی ماتریسی را در یک بردار ضرب
+              می‌کنیم، آن را به بردار جدیدی می‌برد: بردار را
+              <b>می‌چرخاند</b> و/یا <b>می‌کشد</b>. به این کار
+              <b>تبدیل خطی</b> می‌گوییم.
+            </p>
+          </div>
+
+          <div class="grid2" style="align-items: center">
+            <div
+              class="calc"
+              data-s
+              style="margin: 0; font-size: clamp(1rem, 1.9vw, 1.35rem)"
+            >
+              <div>v = (1, 0)</div>
+              <div>
+                C v =
+                <span class="mat" style="--cols: 2"
+                  ><span>2.5</span><span>2</span><span>2</span
+                  ><span>2.5</span></span
+                >
+                <span class="mat" style="--cols: 1"
+                  ><span>1</span><span>0</span></span
+                >
+                =
+                <span class="mat" style="--cols: 1"
+                  ><span class="res">2.5</span><span class="res">2</span></span
+                >
+              </div>
+            </div>
+
+            <div class="plot" data-s style="max-width: 320px; margin: 0 auto">
+              <svg
+                viewBox="0 0 320 250"
+                role="img"
+                aria-label="بردار (1,0) و تصویرش (2.5,2)"
+              >
+                <defs>
+                  <marker
+                    id="m11b"
+                    viewBox="0 0 10 10"
+                    refX="8"
+                    refY="5"
+                    markerWidth="4"
+                    markerHeight="4"
+                    orient="auto"
+                  >
+                    <path d="M0,0 L10,5 L0,10 z" style="fill: var(--blue)" />
+                  </marker>
+                  <marker
+                    id="m11o"
+                    viewBox="0 0 10 10"
+                    refX="8"
+                    refY="5"
+                    markerWidth="4"
+                    markerHeight="4"
+                    orient="auto"
+                  >
+                    <path d="M0,0 L10,5 L0,10 z" style="fill: var(--orange)" />
+                  </marker>
+                </defs>
+                <g class="p-grid">
+                  <line x1="90" y1="30" x2="90" y2="210" />
+                  <line x1="140" y1="30" x2="140" y2="210" />
+                  <line x1="190" y1="30" x2="190" y2="210" />
+                  <line x1="240" y1="30" x2="240" y2="210" />
+                  <line x1="40" y1="160" x2="290" y2="160" />
+                  <line x1="40" y1="110" x2="290" y2="110" />
+                  <line x1="40" y1="60" x2="290" y2="60" />
+                </g>
+                <line class="p-axis" x1="40" y1="210" x2="300" y2="210" />
+                <line class="p-axis" x1="40" y1="210" x2="40" y2="20" />
+                <g text-anchor="middle">
+                  <text x="90" y="226">1</text>
+                  <text x="140" y="226">2</text>
+                  <text x="190" y="226">3</text>
+                </g>
+                <g text-anchor="end">
+                  <text x="32" y="164">1</text>
+                  <text x="32" y="114">2</text>
+                  <text x="32" y="64">3</text>
+                </g>
+                <line
+                  class="p-v1"
+                  style="stroke: var(--blue)"
+                  x1="40"
+                  y1="210"
+                  x2="88"
+                  y2="210"
+                  marker-end="url(#m11b)"
+                />
+                <line
+                  class="p-v1"
+                  x1="40"
+                  y1="210"
+                  x2="163"
+                  y2="112"
+                  marker-end="url(#m11o)"
+                />
+                <text
+                  x="64"
+                  y="199"
+                  style="font-weight: 700; fill: var(--blue)"
+                >
+                  v
+                </text>
+                <text
+                  x="168"
+                  y="106"
+                  style="font-weight: 700; fill: var(--orange)"
+                >
+                  Cv
+                </text>
+              </svg>
+              <p style="font-size: 0.95rem; margin-top: 4px">
+                <span class="hl-b">v</span> به <span class="hl-o">Cv</span> رفت:
+                هم چرخید، هم کشیده شد
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="calc"
+            data-s
+            style="text-align: center; font-size: clamp(1rem, 1.9vw, 1.35rem)"
+          >
+            C ·
+            <span class="mat" style="--cols: 1"
+              ><span>1</span><span>1</span></span
+            >
+            =
+            <span class="mat" style="--cols: 1"
+              ><span>4.5</span><span>4.5</span></span
+            >
+            = <span class="res">4.5</span> ·
+            <span class="mat" style="--cols: 1"
+              ><span>1</span><span>1</span></span
+            >
+          </div>
+
+          <div class="key" data-s>
+            این‌جا بردار نچرخید، فقط ۴.۵ برابر کش آمد! چنین بردارهایی خاص‌اند
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12 — بردار ویژه و مقدار ویژه: تعریف -->
+      <section
+        class="slide"
+        data-index="11"
+        aria-label="اسلاید ۱۲: بردار ویژه و مقدار ویژه"
+      >
+        <div class="slide-inner">
+          <p class="eyebrow" data-d>بخش ۲ · مقدار ویژه و بردار ویژه</p>
+          <h2 class="title" data-d>بردار ویژه و مقدار ویژه</h2>
+
+          <div
+            class="card def"
+            data-d
+            style="max-width: 1000px; margin: 10px auto 0"
+          >
+            <span class="badge">تعریف</span>
+            <p>
+              <b>بردار ویژه</b> (eigenvector) یک بردار <b>ناصفر</b> است که ضرب
+              ماتریس در آن جهتش را عوض نمی‌کند و فقط کشیده یا فشرده‌اش می‌کند.
+              ضریب کشیدگی را <b>مقدار ویژه</b> (eigenvalue) می‌نامیم و با λ نشان
+              می‌دهیم.
+            </p>
+          </div>
+
+          <div class="math" data-d>A v = λ v</div>
+
+          <div class="grid2" style="align-items: center">
+            <div
+              class="calc"
+              data-d
+              style="margin: 0; font-size: clamp(1rem, 1.9vw, 1.35rem)"
+            >
+              <div data-s>
+                C
+                <span class="mat" style="--cols: 1"
+                  ><span>1</span><span>1</span></span
+                >
+                =
+                <span class="mat" style="--cols: 1"
+                  ><span>4.5</span><span>4.5</span></span
+                >
+                = <span class="res">4.5</span>
+                <span class="mat" style="--cols: 1"
+                  ><span>1</span><span>1</span></span
+                >
+              </div>
+              <div data-s>
+                C
+                <span class="mat" style="--cols: 1"
+                  ><span>1</span><span>−1</span></span
+                >
+                =
+                <span class="mat" style="--cols: 1"
+                  ><span>0.5</span><span>−0.5</span></span
+                >
+                = <span class="res">0.5</span>
+                <span class="mat" style="--cols: 1"
+                  ><span>1</span><span>−1</span></span
+                >
+              </div>
+            </div>
+
+            <div class="plot" data-s style="max-width: 340px; margin: 0 auto">
+              <svg
+                viewBox="0 0 300 300"
+                role="img"
+                aria-label="دو بردار ویژه‌ی ماتریس C"
+              >
+                <defs>
+                  <marker
+                    id="m12b"
+                    viewBox="0 0 10 10"
+                    refX="8"
+                    refY="5"
+                    markerWidth="5"
+                    markerHeight="5"
+                    orient="auto"
+                  >
+                    <path d="M0,0 L10,5 L0,10 z" style="fill: var(--blue)" />
+                  </marker>
+                  <marker
+                    id="m12o"
+                    viewBox="0 0 10 10"
+                    refX="8"
+                    refY="5"
+                    markerWidth="5"
+                    markerHeight="5"
+                    orient="auto"
+                  >
+                    <path d="M0,0 L10,5 L0,10 z" style="fill: var(--orange)" />
+                  </marker>
+                  <marker
+                    id="m12g"
+                    viewBox="0 0 10 10"
+                    refX="8"
+                    refY="5"
+                    markerWidth="5"
+                    markerHeight="5"
+                    orient="auto"
+                  >
+                    <path d="M0,0 L10,5 L0,10 z" style="fill: var(--green)" />
+                  </marker>
+                </defs>
+                <line
+                  class="p-grid"
+                  x1="20"
+                  y1="20"
+                  x2="280"
+                  y2="280"
+                  stroke-dasharray="4 4"
+                />
+                <line
+                  class="p-grid"
+                  x1="20"
+                  y1="280"
+                  x2="280"
+                  y2="20"
+                  stroke-dasharray="4 4"
+                />
+                <line class="p-axis" x1="10" y1="150" x2="292" y2="150" />
+                <line class="p-axis" x1="150" y1="292" x2="150" y2="8" />
+                <!-- v1 = (1,1) و Cv1 = (4.5,4.5) روی یک خط -->
+                <line
+                  class="p-v1"
+                  style="stroke: var(--blue)"
+                  x1="150"
+                  y1="150"
+                  x2="178"
+                  y2="122"
+                  marker-end="url(#m12b)"
+                />
+                <line
+                  class="p-v1"
+                  x1="150"
+                  y1="150"
+                  x2="283"
+                  y2="17"
+                  marker-end="url(#m12o)"
+                />
+                <!-- v2 = (1,-1) و Cv2 = (0.5,-0.5) روی یک خط -->
+                <line
+                  class="p-v1"
+                  style="stroke: var(--blue)"
+                  x1="150"
+                  y1="150"
+                  x2="178"
+                  y2="178"
+                  marker-end="url(#m12b)"
+                />
+                <line
+                  class="p-v2"
+                  x1="150"
+                  y1="150"
+                  x2="164"
+                  y2="164"
+                  marker-end="url(#m12g)"
+                />
+                <g style="font-weight: 700; font-size: 17px">
+                  <text
+                    x="186"
+                    y="116"
+                    style="font-size: 17px; fill: var(--blue)"
+                  >
+                    v₁
+                  </text>
+                  <text
+                    x="238"
+                    y="40"
+                    style="font-size: 17px; fill: var(--orange)"
+                  >
+                    Cv₁
+                  </text>
+                  <text
+                    x="186"
+                    y="192"
+                    style="font-size: 17px; fill: var(--blue)"
+                  >
+                    v₂
+                  </text>
+                  <text
+                    x="132"
+                    y="180"
+                    text-anchor="end"
+                    style="font-size: 17px; fill: var(--green)"
+                  >
+                    Cv₂
+                  </text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div
+            class="card note"
+            data-s
+            style="max-width: 1000px; margin: 18px auto 0"
+          >
+            <span class="badge">تفسیر</span>
+            <p>
+              جهت هر دو بردار ثابت ماند. <span class="im">λ = 4.5</span> یعنی
+              بردار <b>۴.۵ برابر کش آمد</b> و
+              <span class="im">λ = 0.5</span> یعنی <b>نصف شد</b>. (اگر λ منفی
+              بود، بردار فقط روی همان خط وارونه می‌شد.)
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 13 — ایده‌ی پیدا کردن مقدار ویژه -->
+      <section
+        class="slide"
+        data-index="12"
+        aria-label="اسلاید ۱۳: ایده‌ی پیدا کردن مقدار ویژه"
+      >
+        <div class="slide-inner">
+          <p class="eyebrow" data-d>بخش ۲ · مقدار ویژه و بردار ویژه</p>
+          <h2 class="title" data-d>مقدار ویژه را چطور پیدا کنیم؟</h2>
+          <p class="lead" data-d>
+            دو مفهوم کمکی لازم داریم، بعد معادله را از
+            <span class="im">A v = λ v</span> می‌سازیم.
+          </p>
+
+          <div class="grid2" style="margin-top: 10px">
+            <div class="card def" data-d>
+              <span class="badge">ماتریس همانی I</span>
+              <p>
+                قطر اصلی‌اش ۱ و بقیه‌ی خانه‌ها ۰ است. ضرب در آن چیزی را عوض
+                نمی‌کند:
+                <span class="im">I v = v</span>.
+              </p>
+              <div class="math" style="font-size: clamp(1.1rem, 2vw, 1.5rem)">
+                I =
+                <span class="mat" style="--cols: 2"
+                  ><span>1</span><span>0</span><span>0</span
+                  ><span>1</span></span
+                >
+              </div>
+            </div>
+            <div class="card def" data-d>
+              <span class="badge">دترمینان</span>
+              <p>
+                یک عدد برای ماتریس مربعی. اگر صفر شود، ماتریس
+                <b>وارون ندارد</b>. برای ماتریس ۲×۲ فرمولش این است:
+              </p>
+              <div class="math" style="font-size: clamp(1.1rem, 2vw, 1.5rem)">
+                det
+                <span class="mat" style="--cols: 2"
+                  ><span>a</span><span>b</span><span>c</span
+                  ><span>d</span></span
+                >
+                = ad − bc
+              </div>
+            </div>
+          </div>
+
+          <div class="calc" data-d>
+            <div>A v = λ v</div>
+            <div data-s>A v − λ v = 0 &nbsp;⟹&nbsp; (A − λI) v = 0</div>
+            <div data-s>det(A − λI) = 0</div>
+          </div>
+
+          <div
+            class="card ex"
+            data-s
+            style="max-width: 900px; margin: 16px auto 0"
+          >
+            <span class="badge">چرا دترمینان صفر؟</span>
+            <p>
+              (در خط دوم، از <span class="im">λv = λIv</span> استفاده کردیم.)
+              اگر <span class="im">A − λI</span> وارون داشت، تنها جواب
+              <span class="im">v = 0</span> می‌شد؛ ولی ما v
+              <b>ناصفر</b> می‌خواهیم. پس باید وارون نداشته باشد، یعنی دترمینانش
+              صفر شود. به این معادله <b>معادله‌ی مشخصه</b> می‌گوییم و جواب‌هایش
+              همان مقدارهای ویژه‌اند.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 14 — حل معادله‌ی مشخصه برای C -->
+      <section
+        class="slide"
+        data-index="13"
+        aria-label="اسلاید ۱۴: حل معادله‌ی مشخصه برای ماتریس C"
+      >
+        <div class="slide-inner">
+          <p class="eyebrow" data-d>بخش ۲ · مقدار ویژه و بردار ویژه</p>
+          <h2 class="title" data-d>حل معادله‌ی مشخصه برای ماتریس C</h2>
+          <p class="lead" data-d>
+            همین ایده را روی ماتریس کوواریانس مثال خودمان اجرا می‌کنیم.
+          </p>
+
+          <div class="calc" data-d>
+            <div>
+              C − λI =
+              <span class="mat" style="--cols: 2"
+                ><span>2.5 − λ</span><span>2</span><span>2</span
+                ><span>2.5 − λ</span></span
+              >
+            </div>
+            <div data-s>det = (2.5 − λ)² − 2·2 = (2.5 − λ)² − 4 = 0</div>
+            <div data-s>2.5 − λ = ±2</div>
+            <div data-s>
+              λ<sub>1</sub> = <span class="res">4.5</span>, &nbsp;&nbsp; λ<sub
+                >2</sub
+              >
+              = <span class="res">0.5</span>
+            </div>
+          </div>
+
+          <div
+            class="card note"
+            data-s
+            style="max-width: 900px; margin: 18px auto 0"
+          >
+            <span class="badge">چک سریع</span>
+            <p>
+              مجموع مقدارهای ویژه برابر مجموع قطر ماتریس است:
+              <span class="im">4.5 + 0.5 = 2.5 + 2.5 = 5</span>. حاصل‌ضربشان
+              برابر دترمینان C است:
+              <span class="im">4.5 × 0.5 = 2.25 = 2.5² − 2²</span>.
+            </p>
+          </div>
+
+          <div class="key" data-s>
+            مقدارهای ویژه یعنی ۴.۵ و ۰.۵؛ حالا بردارهایشان را پیدا کنیم
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 15 — پیدا کردن بردارها -->
+      <section
+        class="slide"
+        data-index="14"
+        aria-label="اسلاید ۱۵: پیدا کردن بردارهای ویژه"
+      >
+        <div class="slide-inner">
+          <p class="eyebrow" data-d>بخش ۲ · مقدار ویژه و بردار ویژه</p>
+          <h2 class="title" data-d>پیدا کردن بردارهای ویژه</h2>
+          <p class="lead" data-d>
+            برای هر مقدار ویژه، معادله‌ی
+            <span class="im">(C − λI) v = 0</span> را برای v حل می‌کنیم.
+          </p>
+
+          <div class="grid2">
+            <div class="card ex" data-s>
+              <span class="badge">مقدار ویژه‌ی بزرگ‌تر</span>
+              <div class="math" style="font-size: clamp(1.05rem, 2vw, 1.5rem)">
+                <span class="mat" style="--cols: 2"
+                  ><span>−2</span><span>2</span><span>2</span
+                  ><span>−2</span></span
+                >
+                <span class="mat" style="--cols: 1"
+                  ><span>x</span><span>y</span></span
+                >
+                =
+                <span class="mat" style="--cols: 1"
+                  ><span>0</span><span>0</span></span
+                >
+              </div>
+              <div class="math" style="font-size: clamp(1.05rem, 2vw, 1.5rem)">
+                −2x + 2y = 0 ⟹ y = x
+              </div>
+              <div
+                class="math hl-o"
+                style="font-size: clamp(1.1rem, 2.1vw, 1.6rem)"
+              >
+                v<sub>1</sub> = (1, 1)
+              </div>
+            </div>
+
+            <div class="card ex" data-s>
+              <span class="badge">مقدار ویژه‌ی کوچک‌تر</span>
+              <div class="math" style="font-size: clamp(1.05rem, 2vw, 1.5rem)">
+                <span class="mat" style="--cols: 2"
+                  ><span>2</span><span>2</span><span>2</span
+                  ><span>2</span></span
+                >
+                <span class="mat" style="--cols: 1"
+                  ><span>x</span><span>y</span></span
+                >
+                =
+                <span class="mat" style="--cols: 1"
+                  ><span>0</span><span>0</span></span
+                >
+              </div>
+              <div class="math" style="font-size: clamp(1.05rem, 2vw, 1.5rem)">
+                2x + 2y = 0 ⟹ y = −x
+              </div>
+              <div
+                class="math hl-o"
+                style="font-size: clamp(1.1rem, 2.1vw, 1.6rem)"
+              >
+                v<sub>2</sub> = (1, −1)
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="card def"
+            data-s
+            style="max-width: 1000px; margin: 18px auto 0"
+          >
+            <span class="badge">نرمال کردن</span>
+            <p>
+              هر مضرب یک بردار ویژه هم بردار ویژه است (مثلاً (2,2) هم جواب است).
+              پس بردار را بر <b>طولش</b> تقسیم می‌کنیم تا طولش ۱ شود و فقط «جهت»
+              بماند؛ به این کار <b>نرمال کردن</b> می‌گوییم.
+            </p>
+          </div>
+
+          <div class="calc" data-s>
+            <div>|v<sub>1</sub>| = √(1² + 1²) = √2</div>
+            <div>
+              u<sub>1</sub> = (1, 1) / √2 ≈
+              <span class="res">(0.71, 0.71)</span>
+            </div>
+            <div>
+              u<sub>2</sub> = (1, −1) / √2 ≈
+              <span class="res">(0.71, −0.71)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 16 — ویژگی‌های ماتریس متقارن -->
+      <section
+        class="slide"
+        data-index="15"
+        aria-label="اسلاید ۱۶: ویژگی‌های ماتریس متقارن"
+      >
+        <div class="slide-inner">
+          <p class="eyebrow" data-d>بخش ۲ · مقدار ویژه و بردار ویژه</p>
+          <h2 class="title" data-d>ماتریس کوواریانس متقارن است، پس…</h2>
+
+          <div class="grid2" style="align-items: center">
+            <div class="stack" style="margin: 0">
+              <div class="card note" data-s>
+                <span class="badge">ویژگی ۱</span>
+                <p>
+                  مقدارهای ویژه همیشه <b>حقیقی</b> هستند. برای ماتریس کوواریانس
+                  هرگز <b>منفی</b> هم نیستند (واریانس منفی نداریم).
+                </p>
+              </div>
+              <div class="card note" data-s>
+                <span class="badge">ویژگی ۲</span>
+                <p>
+                  بردارهای ویژه‌ی دو مقدار ویژه‌ی متفاوت بر هم <b>عمودند</b>.
+                </p>
+              </div>
+              <div class="calc" data-s style="margin: 0">
+                <div>
+                  (1, 1) · (1, −1) = 1·1 + 1·(−1) = <span class="res">0</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="plot" data-d style="max-width: 320px; margin: 0 auto">
+              <svg
+                viewBox="0 0 260 260"
+                role="img"
+                aria-label="دو بردار ویژه‌ی عمود بر هم"
+              >
+                <defs>
+                  <marker
+                    id="m15o"
+                    viewBox="0 0 10 10"
+                    refX="8"
+                    refY="5"
+                    markerWidth="4"
+                    markerHeight="4"
+                    orient="auto"
+                  >
+                    <path d="M0,0 L10,5 L0,10 z" style="fill: var(--orange)" />
+                  </marker>
+                  <marker
+                    id="m15g"
+                    viewBox="0 0 10 10"
+                    refX="8"
+                    refY="5"
+                    markerWidth="4"
+                    markerHeight="4"
+                    orient="auto"
+                  >
+                    <path d="M0,0 L10,5 L0,10 z" style="fill: var(--green)" />
+                  </marker>
+                </defs>
+                <line class="p-axis" x1="10" y1="130" x2="252" y2="130" />
+                <line class="p-axis" x1="130" y1="252" x2="130" y2="8" />
+                <line
+                  class="p-v1"
+                  x1="130"
+                  y1="130"
+                  x2="212"
+                  y2="48"
+                  marker-end="url(#m15o)"
+                />
+                <line
+                  class="p-v2"
+                  x1="130"
+                  y1="130"
+                  x2="212"
+                  y2="212"
+                  marker-end="url(#m15g)"
+                />
+                <path
+                  d="M145.6 114.4 L161.1 130 L145.6 145.6"
+                  fill="none"
+                  style="stroke: var(--ink)"
+                  stroke-width="2"
+                />
+                <g style="font-weight: 700">
+                  <text x="190" y="40" style="fill: var(--orange)">v₁</text>
+                  <text x="190" y="236" style="fill: var(--green)">v₂</text>
+                </g>
+                <text x="178" y="146" style="fill: var(--ink)">90°</text>
+              </svg>
+            </div>
+          </div>
+
+          <div
+            class="card def"
+            data-s
+            style="max-width: 1000px; margin: 18px auto 0"
+          >
+            <span class="badge">ضرب داخلی</span>
+            <p>
+              مجموع حاصل‌ضرب مؤلفه‌های متناظر دو بردار است؛ اگر <b>صفر</b> شود،
+              دو بردار بر هم عمودند. محورهای جدیدی که PCA می‌سازد، همین بردارهای
+              عمودند.
+            </p>
+          </div>
+        </div>
+      </section>
     </main>
 
     <div class="chrome">

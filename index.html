@@ -407,7 +407,372 @@
         </div>
       </section>
 
-      <!-- ===== NEXT SLIDES GO HERE ===== -->
+      <!-- SLIDE 7 — واریانس -->
+      <section class="slide" data-index="6" aria-label="اسلاید ۷: واریانس">
+        <div class="slide-inner">
+          <p class="eyebrow" data-d>بخش ۱ · ابزارهای آماری</p>
+          <h2 class="title" data-d>واریانس</h2>
+
+          <div
+            class="card def"
+            data-d
+            style="max-width: 900px; margin: 10px auto 0"
+          >
+            <span class="badge">تعریف</span>
+            <p>
+              <b>واریانس</b> یعنی میانگینِ مربعِ فاصله‌ی داده‌ها از میانگین؛
+              هرچه بزرگ‌تر باشد، داده <b>پراکنده‌تر</b> است. جذر واریانس را
+              <b>انحراف معیار</b> (σ) می‌نامیم که هم‌واحد با داده است.
+            </p>
+          </div>
+
+          <div class="math" data-d>
+            Var(x) = 1/(n−1) · Σ (x<sub>i</sub> − x&#772;)²
+          </div>
+
+          <div class="calc">
+            <div data-s>
+              (x − x&#772;)² = 4, 1, 0, 1, 4<br />
+              Var(x) = (4 + 1 + 0 + 1 + 4) / 4 = 10 / 4 =
+              <span class="res">2.5</span>
+            </div>
+            <div data-s>
+              (y − ȳ)² = 1, 4, 1, 0, 4<br />
+              Var(y) = (1 + 4 + 1 + 0 + 4) / 4 = 10 / 4 =
+              <span class="res">2.5</span>
+            </div>
+          </div>
+
+          <div class="grid2">
+            <div class="card ex" data-s>
+              <span class="badge">مثال: میانگین یکسان، پراکندگی متفاوت</span>
+              <p>
+                نمره‌های «۱۰، ۱۰، ۱۰» و «۵، ۱۰، ۱۵» هر دو میانگین ۱۰ دارند.
+                واریانس اولی
+                <b>۰</b> است و دومی <b>۲۵</b>؛ یعنی دومی خیلی پراکنده‌تر است.
+              </p>
+            </div>
+            <div class="card note" data-s>
+              <span class="badge">دو سؤال رایج</span>
+              <p>
+                <b>چرا مربع؟</b> فاصله‌های مرکزشده مثبت و منفی‌اند و جمعشان
+                همیشه صفر می‌شود؛ مربع آن‌ها را مثبت می‌کند.<br />
+                <b>چرا n−1؟</b> میانگین را هم از همین داده‌ها حساب کرده‌ایم؛
+                برای داده‌ی نمونه، این تقسیم تخمین دقیق‌تری می‌دهد.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8 — کوواریانس: تعریف -->
+      <section
+        class="slide"
+        data-index="7"
+        aria-label="اسلاید ۸: کوواریانس، تعریف"
+      >
+        <div class="slide-inner">
+          <p class="eyebrow" data-d>بخش ۱ · ابزارهای آماری</p>
+          <h2 class="title" data-d>کوواریانس</h2>
+
+          <div
+            class="card def"
+            data-d
+            style="max-width: 900px; margin: 10px auto 0"
+          >
+            <span class="badge">تعریف</span>
+            <p>
+              <b>کوواریانس</b> نشان می‌دهد دو ویژگی چقدر <b>هم‌جهت</b> تغییر
+              می‌کنند: وقتی x از میانگینش بالاتر می‌رود، y هم بالاتر می‌رود یا
+              پایین‌تر؟
+            </p>
+          </div>
+
+          <div class="math" data-d>
+            Cov(x, y) = 1/(n−1) · Σ (x<sub>i</sub> − x&#772;)(y<sub>i</sub> − ȳ)
+          </div>
+
+          <div class="grid3">
+            <div class="plot" data-d>
+              <svg viewBox="0 0 200 150" role="img" aria-label="کوواریانس مثبت">
+                <line class="p-axis" x1="20" y1="130" x2="190" y2="130" />
+                <line class="p-axis" x1="20" y1="130" x2="20" y2="15" />
+                <line
+                  class="p-v1"
+                  x1="30"
+                  y1="120"
+                  x2="182"
+                  y2="28"
+                  stroke-dasharray="6 5"
+                />
+                <circle class="p-pt" cx="35" cy="115" r="5" />
+                <circle class="p-pt" cx="60" cy="100" r="5" />
+                <circle class="p-pt" cx="80" cy="95" r="5" />
+                <circle class="p-pt" cx="105" cy="70" r="5" />
+                <circle class="p-pt" cx="130" cy="60" r="5" />
+                <circle class="p-pt" cx="155" cy="40" r="5" />
+                <circle class="p-pt" cx="175" cy="35" r="5" />
+                <text x="188" y="146" text-anchor="end">x</text>
+                <text x="8" y="22">y</text>
+              </svg>
+              <p style="margin-top: 6px">
+                <b
+                  class="hl-o"
+                  style="
+                    direction: ltr;
+                    unicode-bidi: isolate;
+                    display: inline-block;
+                  "
+                  >Cov &gt; 0</b
+                >
+              </p>
+              <p style="font-size: 0.95rem">
+                ساعت مطالعه‌ی بیشتر، نمره‌ی بیشتر
+              </p>
+            </div>
+
+            <div class="plot" data-d>
+              <svg viewBox="0 0 200 150" role="img" aria-label="کوواریانس منفی">
+                <line class="p-axis" x1="20" y1="130" x2="190" y2="130" />
+                <line class="p-axis" x1="20" y1="130" x2="20" y2="15" />
+                <line
+                  class="p-v1"
+                  x1="30"
+                  y1="28"
+                  x2="182"
+                  y2="122"
+                  stroke-dasharray="6 5"
+                />
+                <circle class="p-pt" cx="35" cy="35" r="5" />
+                <circle class="p-pt" cx="60" cy="45" r="5" />
+                <circle class="p-pt" cx="80" cy="70" r="5" />
+                <circle class="p-pt" cx="105" cy="75" r="5" />
+                <circle class="p-pt" cx="130" cy="95" r="5" />
+                <circle class="p-pt" cx="155" cy="108" r="5" />
+                <circle class="p-pt" cx="175" cy="118" r="5" />
+                <text x="188" y="146" text-anchor="end">x</text>
+                <text x="8" y="22">y</text>
+              </svg>
+              <p style="margin-top: 6px">
+                <b
+                  class="hl-o"
+                  style="
+                    direction: ltr;
+                    unicode-bidi: isolate;
+                    display: inline-block;
+                  "
+                  >Cov &lt; 0</b
+                >
+              </p>
+              <p style="font-size: 0.95rem">
+                ساعت بازی موبایل بیشتر، نمره‌ی کمتر
+              </p>
+            </div>
+
+            <div class="plot" data-d>
+              <svg
+                viewBox="0 0 200 150"
+                role="img"
+                aria-label="کوواریانس نزدیک صفر"
+              >
+                <line class="p-axis" x1="20" y1="130" x2="190" y2="130" />
+                <line class="p-axis" x1="20" y1="130" x2="20" y2="15" />
+                <circle class="p-pt" cx="35" cy="70" r="5" />
+                <circle class="p-pt" cx="55" cy="110" r="5" />
+                <circle class="p-pt" cx="75" cy="40" r="5" />
+                <circle class="p-pt" cx="95" cy="90" r="5" />
+                <circle class="p-pt" cx="115" cy="55" r="5" />
+                <circle class="p-pt" cx="135" cy="105" r="5" />
+                <circle class="p-pt" cx="155" cy="45" r="5" />
+                <circle class="p-pt" cx="175" cy="80" r="5" />
+                <text x="188" y="146" text-anchor="end">x</text>
+                <text x="8" y="22">y</text>
+              </svg>
+              <p style="margin-top: 6px">
+                <b
+                  class="hl-o"
+                  style="
+                    direction: ltr;
+                    unicode-bidi: isolate;
+                    display: inline-block;
+                  "
+                  >Cov ≈ 0</b
+                >
+              </p>
+              <p style="font-size: 0.95rem">شماره‌ی صندلی و نمره: بی‌ارتباط</p>
+            </div>
+          </div>
+
+          <div class="key" data-d>
+            علامت کوواریانس، جهت رابطه‌ی دو ویژگی را نشان می‌دهد
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9 — کوواریانس: محاسبه -->
+      <section
+        class="slide"
+        data-index="8"
+        aria-label="اسلاید ۹: کوواریانس، محاسبه"
+      >
+        <div class="slide-inner">
+          <p class="eyebrow" data-d>بخش ۱ · ابزارهای آماری</p>
+          <h2 class="title" data-d>محاسبه‌ی کوواریانس روی مثال ما</h2>
+          <p class="lead" data-d>
+            از مقدارهای مرکزشده‌ی اسلاید ۶ استفاده می‌کنیم و هر دو را در هم ضرب
+            می‌کنیم.
+          </p>
+
+          <table class="data" data-d>
+            <tr>
+              <th>دانشجو</th>
+              <th>x − 4</th>
+              <th>y − 5</th>
+              <th>(x − 4)(y − 5)</th>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>−2</td>
+              <td>−1</td>
+              <td class="hl">2</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>−1</td>
+              <td>−2</td>
+              <td class="hl">2</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>0</td>
+              <td>1</td>
+              <td class="hl">0</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>1</td>
+              <td>0</td>
+              <td class="hl">0</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>2</td>
+              <td>2</td>
+              <td class="hl">4</td>
+            </tr>
+          </table>
+
+          <div class="calc">
+            <div data-s>
+              Σ (x − x&#772;)(y − ȳ) = 2 + 2 + 0 + 0 + 4 =
+              <span class="res">8</span>
+            </div>
+            <div data-s>
+              Cov(x, y) = 8 / (5 − 1) = <span class="res">2</span>
+            </div>
+          </div>
+
+          <div class="grid2">
+            <div class="card note" data-s>
+              <span class="badge">تفسیر</span>
+              <p>
+                کوواریانس <b>مثبت</b> است (۲): دانشجویانی که بیشتر مطالعه
+                کرده‌اند، معمولاً نمره‌ی بیشتری هم گرفته‌اند.
+              </p>
+            </div>
+            <div class="card ex" data-s>
+              <span class="badge">نکته: همبستگی</span>
+              <p>
+                عدد کوواریانس به واحد داده بستگی دارد. با تقسیم بر انحراف
+                معیارها <b>همبستگی</b> به دست می‌آید که همیشه بین ۱− و ۱ است:
+                <span class="im">r = 2 / (√2.5 · √2.5) = 0.8</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10 — ماتریس کوواریانس -->
+      <section
+        class="slide"
+        data-index="9"
+        aria-label="اسلاید ۱۰: ماتریس کوواریانس"
+      >
+        <div class="slide-inner">
+          <p class="eyebrow" data-d>بخش ۱ · ابزارهای آماری</p>
+          <h2 class="title" data-d>ماتریس کوواریانس</h2>
+
+          <div
+            class="card def"
+            data-d
+            style="max-width: 900px; margin: 10px auto 0"
+          >
+            <span class="badge">تعریف</span>
+            <p>
+              <b>ماتریس کوواریانس</b> جدولی است که کوواریانسِ هر دو ویژگی را
+              کنار هم می‌گذارد. قطر اصلی <span class="hl-b">واریانس‌ها</span> و
+              بقیه‌ی خانه‌ها <span class="hl-o">کوواریانس‌ها</span> هستند.
+            </p>
+          </div>
+
+          <div class="math" data-d>
+            C =
+            <span class="mat" style="--cols: 2">
+              <span class="hl-b">Var(x)</span><span class="hl-o">Cov(x,y)</span>
+              <span class="hl-o">Cov(y,x)</span><span class="hl-b">Var(y)</span>
+            </span>
+            =
+            <span class="mat" style="--cols: 2">
+              <span class="hl-b">2.5</span><span class="hl-o">2</span>
+              <span class="hl-o">2</span><span class="hl-b">2.5</span>
+            </span>
+          </div>
+
+          <div class="grid3">
+            <div class="card note" data-s>
+              <span class="badge">قطر اصلی</span>
+              <p>
+                واریانس هر ویژگی است، چون کوواریانسِ یک ویژگی با خودش همان
+                واریانس است: Cov(x,x) = Var(x).
+              </p>
+            </div>
+            <div class="card note" data-s>
+              <span class="badge">تقارن</span>
+              <p>
+                Cov(x,y) = Cov(y,x)؛ پس ماتریس نسبت به قطر آینه‌ای است:
+                <span class="im">C = C<sup>T</sup></span
+                >.
+              </p>
+            </div>
+            <div class="card note" data-s>
+              <span class="badge">اندازه</span>
+              <p>
+                با d ویژگی، ماتریس d×d می‌شود. برای ۱۰۰ ویژگی، یک ماتریس ۱۰۰×۱۰۰
+                داریم.
+              </p>
+            </div>
+          </div>
+
+          <div class="calc">
+            <div data-s>
+              X<sup>T</sup>X =
+              <span class="mat" style="--cols: 2"
+                ><span>10</span><span>8</span><span>8</span
+                ><span>10</span></span
+              >
+              &nbsp;⟹&nbsp; C = X<sup>T</sup>X / (n−1) =
+              <span class="mat" style="--cols: 2"
+                ><span>2.5</span><span>2</span><span>2</span
+                ><span>2.5</span></span
+              >
+            </div>
+          </div>
+          <p class="muted" data-s style="margin-top: 6px; font-size: 0.95rem">
+            X همان ماتریس داده‌ی مرکزشده‌ی ۵×۲ است (دو ستون اسلاید ۶). این راه
+            میان‌بر، همان کاری است که کد انجام می‌دهد.
+          </p>
+        </div>
+      </section>
     </main>
 
     <div class="chrome">

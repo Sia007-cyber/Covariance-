@@ -76,6 +76,38 @@
     });
   }
 
+  /* ---------- Auto-fit ----------
+     اگر محتوای یک اسلاید از ارتفاع صفحه بیشتر شد، کل آن را کمی کوچک می‌کنیم
+     تا بدون اسکرول جا شود (حداقل ۶۰٪). عنصرهای data-s هم فضایشان را از قبل
+     اشغال کرده‌اند، پس با هر کلیک چیزی جابه‌جا نمی‌شود. */
+  var MIN_ZOOM = 0.6;
+
+  function fitSlide(slide) {
+    var inner = slide.querySelector(".slide-inner");
+    if (!inner) return;
+    inner.style.zoom = "";
+    var cs = getComputedStyle(slide);
+    var avail = slide.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    var need = inner.scrollHeight;
+    if (need > avail + 8) {
+      inner.style.zoom = Math.max(MIN_ZOOM, avail / need).toFixed(3);
+    }
+  }
+
+  function fitAll() {
+    slides.forEach(fitSlide);
+  }
+
+  var resizeTimer = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(fitAll, 120);
+  });
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(fitAll);
+  }
+
   /* ---------- Render ---------- */
   function updateUI() {
     document.getElementById("progressFill").style.width = ((idx + 1) / total) * 100 + "%";
@@ -234,5 +266,6 @@
   if (!isNaN(fromHash) && fromHash >= 1 && fromHash <= total) {
     idx = fromHash - 1;
   }
+  fitAll();
   render();
 })();

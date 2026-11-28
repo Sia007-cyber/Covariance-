@@ -121,12 +121,14 @@ body {
   display: none;
 }
 
-/* ---------- Reveal: data-d (auto stagger) and data-s (click) ---------- */
-[data-d] {
+/* ---------- Reveal: data-d (auto stagger) and data-s (click) ----------
+   سلکتورها عمداً با .slide شروع می‌شوند تا از قاعده‌های بعدی (مثل .card)
+   قوی‌تر باشند و transition آن‌ها را بازنویسی نکنند. */
+.slide [data-d] {
   opacity: 0;
   transform: translateY(16px);
   transition: opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+    transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1), border-color 0.3s ease;
 }
 
 .slide.active [data-d].in {
@@ -134,15 +136,16 @@ body {
   transform: translateY(0);
 }
 
-[data-s] {
+.slide [data-s] {
   opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.45s ease, transform 0.45s ease;
+  transform: translateY(22px) scale(0.97);
+  transition: opacity 0.6s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1), border-color 0.3s ease;
 }
 
-[data-s].shown {
+.slide [data-s].shown {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 
 /* ---------- Typography ---------- */

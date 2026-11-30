@@ -32,7 +32,13 @@ body {
   overscroll-behavior: none;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
+  -webkit-tap-highlight-color: transparent;
   font-family: var(--sans);
   background: var(--bg);
   color: var(--ink);
@@ -240,8 +246,10 @@ h3.sub {
   transition: border-color 0.3s ease;
 }
 
-.card:hover {
-  border-color: rgba(30, 58, 138, 0.35);
+@media (hover: hover) {
+  .card:hover {
+    border-color: rgba(30, 58, 138, 0.35);
+  }
 }
 
 .card p,
@@ -714,9 +722,11 @@ pre.code {
   transition: all 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
-.dot:hover {
-  opacity: 0.9;
-  transform: scale(1.3);
+@media (hover: hover) {
+  .dot:hover {
+    opacity: 0.9;
+    transform: scale(1.3);
+  }
 }
 
 .dot.active {
@@ -751,7 +761,14 @@ pre.code {
   transition: all 0.3s ease;
 }
 
-.navbtn:hover {
+@media (hover: hover) {
+  .navbtn:hover {
+    background: var(--blue);
+    color: #fff;
+  }
+}
+
+.navbtn:active {
   background: var(--blue);
   color: #fff;
 }
@@ -767,34 +784,347 @@ pre.code {
   pointer-events: none;
 }
 
-/* ---------- Responsive ---------- */
+/* ---------- Responsive ----------
+   سه سطح: تبلت (≤900px)، موبایل (≤640px)، موبایل خیلی کوچک (≤380px)
+   و حالت افقی گوشی (ارتفاع کم). */
+
+/* ----- تبلت و پایین‌تر ----- */
 @media (max-width: 900px) {
   .grid2,
   .grid3 {
     grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 16px;
   }
 
   .slide {
-    padding: 8vh 5vw;
+    padding-top: calc(48px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    padding-left: max(5vw, env(safe-area-inset-left, 0px));
+    padding-right: max(5vw, env(safe-area-inset-right, 0px));
   }
 
   .kbd-hint {
     display: none;
   }
+
+  .brand {
+    top: calc(14px + env(safe-area-inset-top, 0px));
+    right: calc(16px + env(safe-area-inset-right, 0px));
+    font-size: 0.72rem;
+  }
+
+  .navbtns {
+    flex-direction: row;
+    gap: 10px;
+    right: calc(16px + env(safe-area-inset-right, 0px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .navbtn {
+    width: 46px;
+    height: 46px;
+  }
+
+  .counter {
+    left: calc(16px + env(safe-area-inset-left, 0px));
+    bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .dots {
+    max-width: 34vw;
+    bottom: calc(34px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .card,
+  .plot,
+  .calc,
+  pre.code {
+    max-width: 100%;
+  }
+
+  .math,
+  .calc {
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .math {
+    display: flex;
+    justify-content: safe center;
+  }
+
+  button[data-demo-angle] {
+    min-height: 40px;
+    padding: 8px 16px !important;
+    font-size: 0.95rem !important;
+  }
+
+  input[type="range"] {
+    min-height: 34px;
+  }
 }
 
+/* ----- موبایل ----- */
 @media (max-width: 640px) {
+  .slide {
+    padding-top: calc(42px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  .slide-inner {
+    padding: 2px 0 12px;
+  }
+
+  .dots {
+    display: none;
+  }
+
+  .counter {
+    font-size: 0.85rem;
+    bottom: calc(30px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .navbtn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .eyebrow {
+    font-size: 0.74rem;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .eyebrow::before,
+  .eyebrow::after {
+    width: 16px;
+  }
+
+  h1.big {
+    font-size: clamp(1.55rem, 7.2vw, 2.1rem);
+    line-height: 1.55;
+  }
+
+  h2.title {
+    font-size: clamp(1.25rem, 5.6vw, 1.65rem);
+    line-height: 1.6;
+  }
+
+  h3.sub {
+    font-size: 1.05rem;
+  }
+
+  .subtitle,
+  .lead {
+    font-size: 0.98rem;
+    line-height: 1.9;
+  }
+
+  .subtitle {
+    margin-top: 10px;
+  }
+
+  .card {
+    padding: 14px 16px;
+    border-radius: 14px;
+  }
+
+  .card p,
+  .card li {
+    font-size: 0.95rem;
+    line-height: 1.95;
+  }
+
+  .card.def,
+  .card.ex,
+  .card.note {
+    border-right-width: 5px;
+  }
+
+  .stack {
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .row {
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .key {
+    display: block;
+    margin-top: 14px;
+    padding: 10px 16px;
+    border-radius: 20px;
+    font-size: 0.98rem;
+    line-height: 1.85;
+  }
+
+  .step-list,
+  .summary-list {
+    margin-top: 16px;
+    gap: 10px;
+  }
+
+  .step-item {
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 14px;
+  }
+
+  .step-item .snum {
+    width: 32px;
+    height: 32px;
+    font-size: 0.9rem;
+  }
+
+  .step-item p {
+    font-size: 0.95rem;
+  }
+
+  .summary-item {
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 0.95rem;
+    line-height: 1.85;
+  }
+
   .meta-block {
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
+    margin-top: 22px;
+    padding: 12px 16px;
+    width: 100%;
   }
 
   .meta-sep {
     display: none;
   }
 
+  .math {
+    font-size: clamp(1.05rem, 5.2vw, 1.4rem);
+    padding: 6px 0;
+  }
+
+  .calc {
+    padding: 12px 14px;
+    border-radius: 14px;
+    font-size: clamp(0.95rem, 4.4vw, 1.15rem);
+    line-height: 1.95;
+    margin-top: 12px;
+  }
+
+  .mat {
+    gap: 0.1em 0.8em;
+    padding: 0.1em 0.6em;
+  }
+
+  table.data {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow-x: auto;
+    font-size: 0.95rem;
+    margin-top: 12px;
+    border-radius: 12px;
+  }
+
+  table.data th,
+  table.data td {
+    padding: 6px 12px;
+  }
+
+  .plot {
+    padding: 8px;
+    border-radius: 14px;
+  }
+
+  .plot text {
+    font-size: 12px;
+  }
+
+  pre.code {
+    padding: 12px 14px;
+    font-size: 0.74rem;
+    line-height: 1.7;
+    border-radius: 14px;
+    margin-top: 12px;
+  }
+}
+
+/* ----- موبایل خیلی کوچک ----- */
+@media (max-width: 380px) {
+  .slide {
+    padding-left: max(12px, env(safe-area-inset-left, 0px));
+    padding-right: max(12px, env(safe-area-inset-right, 0px));
+  }
+
+  .card {
+    padding: 12px 13px;
+  }
+
+  .card p,
+  .card li,
+  .step-item p,
+  .summary-item {
+    font-size: 0.9rem;
+  }
+
+  .brand {
+    display: none;
+  }
+}
+
+/* ----- گوشی در حالت افقی (ارتفاع کم) ----- */
+@media (max-height: 520px) and (orientation: landscape) {
+  .slide {
+    padding-top: calc(22px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    padding-left: max(4vw, env(safe-area-inset-left, 0px));
+    padding-right: calc(64px + env(safe-area-inset-right, 0px));
+  }
+
+  .brand,
   .dots {
-    max-width: 40vw;
+    display: none;
+  }
+
+  .navbtns {
+    flex-direction: column;
+    gap: 8px;
+    right: calc(10px + env(safe-area-inset-right, 0px));
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .navbtn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .counter {
+    left: calc(10px + env(safe-area-inset-left, 0px));
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    font-size: 0.75rem;
+  }
+
+  .grid2,
+  .grid3 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  h1.big {
+    font-size: clamp(1.5rem, 5vw, 2rem);
+  }
+
+  h2.title {
+    font-size: clamp(1.2rem, 3.6vw, 1.6rem);
   }
 }
 

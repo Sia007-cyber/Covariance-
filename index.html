@@ -1470,6 +1470,1030 @@
           </div>
         </div>
       </section>
+      <!-- SLIDE 17 — گره‌ی اصلی: بردار ویژه و پراکندگی -->
+      <section
+        class="slide"
+        data-index="16"
+        aria-label="اسلاید ۱۷: بردار ویژه یعنی جهت بیشترین پراکندگی"
+      >
+        <div class="slide-inner">
+          <p class="eyebrow" data-d>بخش ۳ · الگوریتم PCA</p>
+          <h2 class="title" data-d>گره‌ی اصلی: بردار ویژه و پراکندگی داده</h2>
+
+          <div class="grid2" style="align-items: center">
+            <div class="plot" data-d style="max-width: 460px; margin: 0 auto">
+              <svg
+                viewBox="0 0 360 300"
+                role="img"
+                aria-label="ابر نقاط و دو بردار ویژه"
+              >
+                <defs>
+                  <marker
+                    id="m17o"
+                    viewBox="0 0 10 10"
+                    refX="8"
+                    refY="5"
+                    markerWidth="5"
+                    markerHeight="5"
+                    orient="auto"
+                  >
+                    <path d="M0,0 L10,5 L0,10 z" style="fill: var(--orange)" />
+                  </marker>
+                  <marker
+                    id="m17g"
+                    viewBox="0 0 10 10"
+                    refX="8"
+                    refY="5"
+                    markerWidth="5"
+                    markerHeight="5"
+                    orient="auto"
+                  >
+                    <path d="M0,0 L10,5 L0,10 z" style="fill: var(--green)" />
+                  </marker>
+                </defs>
+                <line class="p-axis" x1="10" y1="150" x2="350" y2="150" />
+                <line class="p-axis" x1="180" y1="292" x2="180" y2="8" />
+                <ellipse
+                  cx="180"
+                  cy="150"
+                  rx="159"
+                  ry="53"
+                  transform="rotate(-45 180 150)"
+                  style="
+                    fill: var(--orange-soft);
+                    stroke: var(--orange);
+                    stroke-width: 1.5;
+                  "
+                  stroke-dasharray="5 4"
+                />
+                <!-- نقاط مرکزشده: (-2,-1) (-1,-2) (0,1) (1,0) (2,2) -->
+                <circle class="p-pt" cx="80" cy="200" r="8" />
+                <circle class="p-pt" cx="130" cy="250" r="8" />
+                <circle class="p-pt" cx="180" cy="100" r="8" />
+                <circle class="p-pt" cx="230" cy="150" r="8" />
+                <circle class="p-pt" cx="280" cy="50" r="8" />
+                <g
+                  text-anchor="middle"
+                  style="font-size: 10px; font-weight: 700"
+                >
+                  <text x="80" y="203.5" style="fill: #fff; font-size: 10px">
+                    1
+                  </text>
+                  <text x="130" y="253.5" style="fill: #fff; font-size: 10px">
+                    2
+                  </text>
+                  <text x="180" y="103.5" style="fill: #fff; font-size: 10px">
+                    3
+                  </text>
+                  <text x="230" y="153.5" style="fill: #fff; font-size: 10px">
+                    4
+                  </text>
+                  <text x="280" y="53.5" style="fill: #fff; font-size: 10px">
+                    5
+                  </text>
+                </g>
+                <line
+                  class="p-v1"
+                  x1="180"
+                  y1="150"
+                  x2="253"
+                  y2="77"
+                  marker-end="url(#m17o)"
+                />
+                <line
+                  class="p-v2"
+                  x1="180"
+                  y1="150"
+                  x2="203"
+                  y2="173"
+                  marker-end="url(#m17g)"
+                />
+                <text
+                  x="262"
+                  y="98"
+                  style="font-size: 16px; font-weight: 700; fill: var(--orange)"
+                >
+                  v₁
+                </text>
+                <text
+                  x="206"
+                  y="192"
+                  style="font-size: 16px; font-weight: 700; fill: var(--green)"
+                >
+                  v₂
+                </text>
+              </svg>
+            </div>
+
+            <div class="stack" style="margin: 0">
+              <div class="card def" data-d>
+                <span class="badge">تعریف</span>
+                <p>
+                  <b>مؤلفه‌ی اصلی</b> (Principal Component) همان بردار ویژه‌ی
+                  ماتریس کوواریانس است. اولین مؤلفه (PC1) به
+                  <b>بزرگ‌ترین</b> مقدار ویژه تعلق دارد.
+                </p>
+              </div>
+              <div class="card note" data-s>
+                <span class="badge">گره‌ی اصلی</span>
+                <p>
+                  بردار ویژه یعنی جهتی که داده در آن <b>بیشترین</b> پراکندگی را
+                  دارد، و مقدار ویژه یعنی <b>اندازه‌ی</b>
+                  همان پراکندگی (واریانس).
+                </p>
+              </div>
+              <div class="card ex" data-s>
+                <span class="badge">در مثال ما</span>
+                <p>
+                  <span class="im">λ<sub>1</sub> = 4.5</span> در جهت
+                  <span class="im">(1, 1)</span>: ابر نقاط در این راستا کشیده
+                  است. <span class="im">λ<sub>2</sub> = 0.5</span> در جهت
+                  <span class="im">(1, −1)</span>: ابر نقاط در این راستا باریک
+                  است.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="key" data-s>
+            PCA یعنی محورها را بچرخان تا در راستای کشیدگی داده قرار بگیرند
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 18 — دمو تعاملی -->
+      <section
+        class="slide"
+        data-index="17"
+        aria-label="اسلاید ۱۸: دموی تعاملی چرخاندن خط"
+      >
+        <div class="slide-inner">
+          <p class="eyebrow" data-d>بخش ۳ · الگوریتم PCA</p>
+          <h2 class="title" data-d>خودت امتحان کن: بهترین جهت کدام است؟</h2>
+          <p class="lead" data-d>
+            هر نقطه را روی خط <b>تصویر</b> می‌کنیم و می‌پرسیم تصویرها چقدر
+            پراکنده‌اند.
+          </p>
+
+          <div class="grid2" style="align-items: center; margin-top: 8px">
+            <div class="plot" data-d style="max-width: 400px; margin: 0 auto">
+              <svg
+                viewBox="0 0 400 400"
+                style="direction: ltr"
+                role="img"
+                aria-label="چرخاندن خط و تصویر نقاط روی آن"
+              >
+                <line class="p-axis" x1="20" y1="200" x2="380" y2="200" />
+                <line class="p-axis" x1="200" y1="380" x2="200" y2="20" />
+                <text x="378" y="218" text-anchor="end">x − 4</text>
+                <text x="208" y="32">y − 5</text>
+                <line
+                  id="demoSpan"
+                  x1="200"
+                  y1="200"
+                  x2="200"
+                  y2="200"
+                  style="
+                    stroke: var(--orange);
+                    stroke-opacity: 0.25;
+                    stroke-width: 16;
+                    stroke-linecap: round;
+                  "
+                />
+                <line
+                  id="demoLine"
+                  class="p-v1"
+                  x1="30"
+                  y1="200"
+                  x2="370"
+                  y2="200"
+                />
+                <g id="demoProj"></g>
+                <g id="demoPts"></g>
+              </svg>
+            </div>
+
+            <div class="card" data-d style="text-align: center">
+              <span class="badge">دمو تعاملی</span>
+              <p>اسلایدر را بکش تا خط بچرخد</p>
+              <input
+                id="demoAngleRange"
+                type="range"
+                min="0"
+                max="180"
+                step="1"
+                value="0"
+                aria-label="زاویه‌ی خط"
+                style="
+                  width: 100%;
+                  direction: ltr;
+                  accent-color: var(--orange);
+                  margin: 6px 0;
+                "
+              />
+              <div class="math" style="font-size: clamp(1.1rem, 2vw, 1.5rem)">
+                θ = <span id="demoAngle">0</span>° &nbsp;&nbsp; Var =
+                <span class="hl-o" id="demoVar">2.50</span>
+              </div>
+              <div
+                style="
+                  height: 12px;
+                  background: var(--line);
+                  border-radius: 8px;
+                  overflow: hidden;
+                  margin: 8px 0 4px;
+                "
+              >
+                <div
+                  id="demoBar"
+                  style="
+                    height: 100%;
+                    width: 50%;
+                    background: linear-gradient(
+                      90deg,
+                      var(--blue),
+                      var(--orange)
+                    );
+                    transition: width 0.15s;
+                  "
+                ></div>
+              </div>
+              <p>
+                حفظ می‌شود: <span class="im" id="demoPct">50</span>٪ از واریانس
+                کل (۵)
+              </p>
+              <div class="row" style="margin-top: 6px">
+                <button
+                  type="button"
+                  data-demo-angle="0"
+                  style="
+                    font-family: inherit;
+                    font-size: 0.85rem;
+                    color: var(--ink);
+                    background: var(--card);
+                    border: 1px solid var(--card-border);
+                    border-radius: 10px;
+                    padding: 4px 12px;
+                    cursor: pointer;
+                  "
+                >
+                  محور x (۰°)
+                </button>
+                <button
+                  type="button"
+                  data-demo-angle="45"
+                  style="
+                    font-family: inherit;
+                    font-size: 0.85rem;
+                    color: var(--ink);
+                    background: var(--card);
+                    border: 1px solid var(--card-border);
+                    border-radius: 10px;
+                    padding: 4px 12px;
+                    cursor: pointer;
+                  "
+                >
+                  ۴۵°
+                </button>
+                <button
+                  type="button"
+                  data-demo-angle="135"
+                  style="
+                    font-family: inherit;
+                    font-size: 0.85rem;
+                    color: var(--ink);
+                    background: var(--card);
+                    border: 1px solid var(--card-border);
+                    border-radius: 10px;
+                    padding: 4px 12px;
+                    cursor: pointer;
+                  "
+                >
+                  ۱۳۵°
+                </button>
+              </div>
+              <p
+                id="demoStatus"
+                style="
+                  min-height: 2.2em;
+                  font-weight: 700;
+                  color: var(--orange);
+                "
+              ></p>
+            </div>
+          </div>
+
+          <div
+            class="card note"
+            data-s
+            style="max-width: 1000px; margin: 18px auto 0"
+          >
+            <span class="badge">نتیجه</span>
+            <p>
+              برای این داده <span class="im">Var(θ) = 2.5 + 2 sin 2θ</span>.
+              بیشینه (۴.۵) در ۴۵° و کمینه (۰.۵) در ۱۳۵° است؛ یعنی دقیقاً در جهت
+              دو بردار ویژه.
+            </p>
+          </div>
+
+          <script>
+            (function () {
+              var range = document.getElementById("demoAngleRange");
+              if (!range) return;
+
+              var NS = "http://www.w3.org/2000/svg";
+              var pts = [
+                [-2, -1],
+                [-1, -2],
+                [0, 1],
+                [1, 0],
+                [2, 2],
+              ];
+              var S = 60,
+                CX = 200,
+                CY = 200;
+              var gProj = document.getElementById("demoProj");
+              var gPts = document.getElementById("demoPts");
+              var line = document.getElementById("demoLine");
+              var spanLine = document.getElementById("demoSpan");
+
+              function mk(tag, attrs, parent) {
+                var el = document.createElementNS(NS, tag);
+                for (var k in attrs) el.setAttribute(k, attrs[k]);
+                parent.appendChild(el);
+                return el;
+              }
+
+              // نقاط اصلی (ثابت)
+              pts.forEach(function (p, i) {
+                var x = CX + S * p[0],
+                  y = CY - S * p[1];
+                mk("circle", { cx: x, cy: y, r: 9, fill: "var(--blue)" }, gPts);
+                var t = mk(
+                  "text",
+                  { x: x, y: y + 3.5, "text-anchor": "middle" },
+                  gPts,
+                );
+                t.setAttribute(
+                  "style",
+                  "fill:#fff;font-size:10px;font-weight:700",
+                );
+                t.textContent = String(i + 1);
+              });
+
+              function draw(deg) {
+                var t = (deg * Math.PI) / 180,
+                  c = Math.cos(t),
+                  s = Math.sin(t);
+                line.setAttribute("x1", CX - 170 * c);
+                line.setAttribute("y1", CY + 170 * s);
+                line.setAttribute("x2", CX + 170 * c);
+                line.setAttribute("y2", CY - 170 * s);
+
+                while (gProj.firstChild) gProj.removeChild(gProj.firstChild);
+                var sum = 0,
+                  mn = Infinity,
+                  mx = -Infinity;
+                pts.forEach(function (p) {
+                  var d = p[0] * c + p[1] * s; // مختصات تصویر روی خط
+                  sum += d * d;
+                  if (d < mn) mn = d;
+                  if (d > mx) mx = d;
+                  var ox = CX + S * p[0],
+                    oy = CY - S * p[1];
+                  var px = CX + S * d * c,
+                    py = CY - S * d * s;
+                  var l = mk("line", { x1: ox, y1: oy, x2: px, y2: py }, gProj);
+                  l.setAttribute(
+                    "style",
+                    "stroke:var(--ink-faint);stroke-width:1.5;stroke-dasharray:3 3",
+                  );
+                  mk(
+                    "circle",
+                    { cx: px, cy: py, r: 5, fill: "var(--orange)" },
+                    gProj,
+                  );
+                });
+
+                spanLine.setAttribute("x1", CX + S * mn * c);
+                spanLine.setAttribute("y1", CY - S * mn * s);
+                spanLine.setAttribute("x2", CX + S * mx * c);
+                spanLine.setAttribute("y2", CY - S * mx * s);
+
+                var v = sum / 4; // n - 1 = 4
+                var pct = Math.round((v / 5) * 100);
+                document.getElementById("demoAngle").textContent = String(deg);
+                document.getElementById("demoVar").textContent = v.toFixed(2);
+                document.getElementById("demoPct").textContent = String(pct);
+                document.getElementById("demoBar").style.width = pct + "%";
+
+                var st = document.getElementById("demoStatus");
+                if (Math.abs(deg - 45) <= 2)
+                  st.textContent = "بیشترین پراکندگی: جهت بردار ویژه‌ی بزرگ‌تر";
+                else if (Math.abs(deg - 135) <= 2)
+                  st.textContent = "کمترین پراکندگی: جهت بردار ویژه‌ی کوچک‌تر";
+                else st.textContent = "";
+              }
+
+              range.addEventListener("input", function () {
+                draw(parseInt(range.value, 10));
+              });
+              // بعد از رها کردن اسلایدر، فوکوس را برمی‌داریم تا کلیدهای جهت‌دار دوباره اسلاید را عوض کنند
+              range.addEventListener("change", function () {
+                range.blur();
+              });
+              range.addEventListener("pointerup", function () {
+                range.blur();
+              });
+
+              document
+                .querySelectorAll("[data-demo-angle]")
+                .forEach(function (b) {
+                  b.addEventListener("click", function () {
+                    range.value = b.getAttribute("data-demo-angle");
+                    draw(parseInt(range.value, 10));
+                    b.blur();
+                  });
+                });
+
+              draw(0);
+            })();
+          </script>
+        </div>
+      </section>
+
+      <!-- SLIDE 19 — الگوریتم PCA در ۵ قدم -->
+      <section
+        class="slide"
+        data-index="18"
+        aria-label="اسلاید ۱۹: الگوریتم PCA در ۵ قدم"
+      >
+        <div class="slide-inner">
+          <p class="eyebrow" data-d>بخش ۳ · الگوریتم PCA</p>
+          <h2 class="title" data-d>الگوریتم PCA در ۵ قدم</h2>
+
+          <div class="step-list">
+            <div class="step-item" data-s>
+              <div class="snum">۱</div>
+              <p>
+                <b>مرکز کردن:</b> میانگین هر ستون را از آن کم کن.
+                <span class="im">X<sub>c</sub> = X − x&#772;</span><br />
+                <span class="muted"
+                  >مثال ما: میانگین‌ها <span class="im">(4, 5)</span></span
+                >
+              </p>
+            </div>
+            <div class="step-item" data-s>
+              <div class="snum">۲</div>
+              <p>
+                <b>ماتریس کوواریانس:</b>
+                <span class="im"
+                  >C = X<sub>c</sub><sup>T</sup> X<sub>c</sub> / (n−1)</span
+                ><br />
+                <span class="muted">مثال ما: واریانس‌ها ۲.۵ و کوواریانس ۲</span>
+              </p>
+            </div>
+            <div class="step-item" data-s>
+              <div class="snum">۳</div>
+              <p>
+                <b>مقدار و بردار ویژه:</b> معادله‌ی
+                <span class="im">det(C − λI) = 0</span> را حل کن.<br />
+                <span class="muted"
+                  >مثال ما: <span class="im">λ = 4.5 , 0.5</span></span
+                >
+              </p>
+            </div>
+            <div class="step-item" data-s>
+              <div class="snum">۴</div>
+              <p>
+                <b>مرتب‌سازی و انتخاب:</b> بردارها را بر اساس λ از بزرگ به کوچک
+                مرتب کن و <span class="im">k</span> تای اول را در ماتریس
+                <span class="im">W</span> بگذار.<br />
+                <span class="muted"
+                  >مثال ما: <span class="im">k = 1</span> یعنی فقط
+                  <span class="im">u<sub>1</sub></span></span
+                >
+              </p>
+            </div>
+            <div class="step-item" data-s>
+              <div class="snum">۵</div>
+              <p>
+                <b>تصویر کردن:</b> داده‌ی مرکزشده را در W ضرب کن.
+                <span class="im">Z = X<sub>c</sub> W</span><br />
+                <span class="muted"
+                  >مثال ما: ۵ عدد جدید، یکی برای هر دانشجو</span
+                >
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="card note"
+            data-s
+            style="max-width: 820px; margin: 18px auto 0"
+          >
+            <span class="badge">ابعاد</span>
+            <p>
+              <span class="im">X<sub>c</sub>: n×d</span>، &nbsp;<span class="im"
+                >W: d×k</span
+              >، &nbsp;<span class="im">Z: n×k</span>. ما
+              <span class="im">d = 2</span> ویژگی را به
+              <span class="im">k = 1</span> رساندیم.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 20 — اجرای کامل روی مثال -->
+      <section
+        class="slide"
+        data-index="19"
+        aria-label="اسلاید ۲۰: اجرای کامل روی مثال"
+      >
+        <div class="slide-inner">
+          <p class="eyebrow" data-d>بخش ۳ · الگوریتم PCA</p>
+          <h2 class="title" data-d>اجرای کامل روی مثال ما</h2>
+          <p class="lead" data-d>
+            قدم ۵: هر دانشجو را روی
+            <span class="im">u<sub>1</sub> = (1, 1)/√2</span> تصویر می‌کنیم.
+          </p>
+
+          <div class="grid2" style="align-items: center; margin-top: 8px">
+            <div data-d>
+              <table class="data">
+                <tr>
+                  <th>دانشجو</th>
+                  <th>x − 4</th>
+                  <th>y − 5</th>
+                  <th>z</th>
+                </tr>
+                <tr>
+                  <td>1</td>
+                  <td>−2</td>
+                  <td>−1</td>
+                  <td class="hl">−2.12</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>−1</td>
+                  <td>−2</td>
+                  <td class="hl">−2.12</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>0</td>
+                  <td>1</td>
+                  <td class="hl">0.71</td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td class="hl">0.71</td>
+                </tr>
+                <tr>
+                  <td>5</td>
+                  <td>2</td>
+                  <td>2</td>
+                  <td class="hl">2.83</td>
+                </tr>
+              </table>
+            </div>
+
+            <div
+              class="calc"
+              data-d
+              style="margin: 0; font-size: clamp(1rem, 1.9vw, 1.4rem)"
+            >
+              <div data-s>z = [(x − 4) + (y − 5)] / √2</div>
+              <div data-s>Var(z) = (4.5 + 4.5 + 0.5 + 0.5 + 8) / 4</div>
+              <div data-s>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
+                <span class="res">4.5</span> = λ<sub>1</sub>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="card note"
+            data-s
+            style="max-width: 900px; margin: 18px auto 0"
+          >
+            <span class="badge">نتیجه</span>
+            <p>
+              واریانس ستون جدید دقیقاً برابر مقدار ویژه است. واریانس کل
+              <span class="im">2.5 + 2.5 = 5</span> بود، پس
+              <span class="im">4.5 / 5 = 90%</span> اطلاعات حفظ شد.
+            </p>
+          </div>
+
+          <div class="key" data-s>
+            از ۲ ستون به ۱ ستون رسیدیم و ۹۰٪ اطلاعات ماند
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 21 — چند مؤلفه نگه داریم؟ -->
+      <section
+        class="slide"
+        data-index="20"
+        aria-label="اسلاید ۲۱: چند مؤلفه نگه داریم؟"
+      >
+        <div class="slide-inner">
+          <p class="eyebrow" data-d>بخش ۳ · الگوریتم PCA</p>
+          <h2 class="title" data-d>چند مؤلفه نگه داریم؟</h2>
+
+          <div
+            class="card def"
+            data-d
+            style="max-width: 1000px; margin: 10px auto 0"
+          >
+            <span class="badge">تعریف</span>
+            <p>
+              <b>نسبت واریانس توضیح‌داده‌شده</b> (explained variance ratio) سهم
+              هر مؤلفه از واریانس کل است:
+              <span class="im">λ<sub>i</sub> / Σλ</span>.
+            </p>
+          </div>
+
+          <div class="grid2" style="align-items: center">
+            <div
+              class="calc"
+              data-d
+              style="margin: 0; font-size: clamp(1rem, 1.9vw, 1.4rem)"
+            >
+              <div data-s>
+                λ<sub>1</sub> / (λ<sub>1</sub> + λ<sub>2</sub>) = 4.5 / 5 =
+                <span class="res">90%</span>
+              </div>
+              <div data-s>
+                λ<sub>2</sub> / (λ<sub>1</sub> + λ<sub>2</sub>) = 0.5 / 5 =
+                <span class="res">10%</span>
+              </div>
+            </div>
+
+            <div class="plot" data-s style="max-width: 400px; margin: 0 auto">
+              <svg
+                viewBox="0 0 360 230"
+                role="img"
+                aria-label="نمودار سهم و مجموع تجمعی مؤلفه‌ها"
+              >
+                <line class="p-axis" x1="40" y1="185" x2="345" y2="185" />
+                <line class="p-axis" x1="40" y1="185" x2="40" y2="25" />
+                <line
+                  x1="40"
+                  y1="50"
+                  x2="345"
+                  y2="50"
+                  stroke-dasharray="5 4"
+                  style="stroke: var(--ink-faint); stroke-width: 1.2"
+                />
+                <text x="48" y="45" style="font-size: 11px">90%</text>
+                <text x="34" y="38" text-anchor="end" style="font-size: 11px">
+                  100%
+                </text>
+                <text x="34" y="188" text-anchor="end" style="font-size: 11px">
+                  0%
+                </text>
+                <!-- ستون‌ها: ۶۰، ۳۰، ۶، ۲، ۱، ۱ درصد -->
+                <g style="fill: var(--blue); opacity: 0.85">
+                  <rect x="56" y="95" width="30" height="90" rx="3" />
+                  <rect x="104" y="140" width="30" height="45" rx="3" />
+                  <rect x="152" y="176" width="30" height="9" rx="3" />
+                  <rect x="200" y="182" width="30" height="3" rx="1.5" />
+                  <rect x="248" y="183.5" width="30" height="1.5" rx="0.75" />
+                  <rect x="296" y="183.5" width="30" height="1.5" rx="0.75" />
+                </g>
+                <!-- مجموع تجمعی: ۶۰، ۹۰، ۹۶، ۹۸، ۹۹، ۱۰۰ -->
+                <polyline
+                  class="p-v1"
+                  points="71,95 119,50 167,41 215,38 263,36.5 311,35"
+                  style="stroke-width: 2.5"
+                />
+                <g style="fill: var(--orange)">
+                  <circle cx="71" cy="95" r="4.5" />
+                  <circle cx="119" cy="50" r="4.5" />
+                  <circle cx="167" cy="41" r="4.5" />
+                  <circle cx="215" cy="38" r="4.5" />
+                  <circle cx="263" cy="36.5" r="4.5" />
+                  <circle cx="311" cy="35" r="4.5" />
+                </g>
+                <g text-anchor="middle" style="font-size: 11px">
+                  <text x="71" y="203">PC1</text>
+                  <text x="119" y="203">PC2</text>
+                  <text x="167" y="203">PC3</text>
+                  <text x="215" y="203">PC4</text>
+                  <text x="263" y="203">PC5</text>
+                  <text x="311" y="203">PC6</text>
+                </g>
+              </svg>
+              <p style="font-size: 0.9rem; margin-top: 2px">
+                مثال فرضی با ۶ ویژگی: ستون‌ها سهم هر مؤلفه و خط نارنجی مجموع
+                تجمعی است
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="card note"
+            data-s
+            style="max-width: 1000px; margin: 18px auto 0"
+          >
+            <span class="badge">قاعده‌ی رایج</span>
+            <p>
+              آن‌قدر مؤلفه نگه می‌داریم که مجموع تجمعی به
+              <b>۹۰ تا ۹۵ درصد</b> برسد. در مثال ۶ ویژگی‌ای، ۲ مؤلفه ۹۰٪ و ۳
+              مؤلفه ۹۶٪ را پوشش می‌دهند؛ پس ۶ ویژگی را به ۲ یا ۳ می‌رسانیم.
+            </p>
+          </div>
+        </div>
+      </section>
+      <!-- SLIDE 22 — نکته‌ی مهم: مقیاس ویژگی‌ها -->
+      <section
+        class="slide"
+        data-index="21"
+        aria-label="اسلاید ۲۲: نکته‌ی مهم، مقیاس ویژگی‌ها"
+      >
+        <div class="slide-inner">
+          <p class="eyebrow" data-d>بخش ۴ · نکته‌ها و محدودیت‌ها</p>
+          <h2 class="title" data-d>نکته‌ی مهم: مقیاس ویژگی‌ها</h2>
+          <p class="lead" data-d>
+            اگر فقط واحد «مطالعه» را از ساعت به دقیقه ببریم، چه می‌شود؟
+          </p>
+
+          <div class="grid2" style="margin-top: 6px">
+            <div class="card ex" data-s>
+              <span class="badge">مطالعه بر حسب ساعت</span>
+              <div class="math" style="font-size: clamp(1.05rem, 2vw, 1.5rem)">
+                C =
+                <span class="mat" style="--cols: 2"
+                  ><span>2.5</span><span>2</span><span>2</span
+                  ><span>2.5</span></span
+                >
+              </div>
+              <div class="math" style="font-size: clamp(1.05rem, 2vw, 1.5rem)">
+                λ = 4.5 , 0.5
+              </div>
+              <div
+                class="math hl-o"
+                style="font-size: clamp(1.1rem, 2.1vw, 1.6rem)"
+              >
+                PC1 ≈ (0.71, 0.71)
+              </div>
+            </div>
+
+            <div class="card ex" data-s>
+              <span class="badge">مطالعه بر حسب دقیقه (×۶۰)</span>
+              <div class="math" style="font-size: clamp(1.05rem, 2vw, 1.5rem)">
+                C =
+                <span class="mat" style="--cols: 2"
+                  ><span>9000</span><span>120</span><span>120</span
+                  ><span>2.5</span></span
+                >
+              </div>
+              <div class="math" style="font-size: clamp(1.05rem, 2vw, 1.5rem)">
+                λ ≈ 9001.6 , 0.9
+              </div>
+              <div
+                class="math hl-o"
+                style="font-size: clamp(1.1rem, 2.1vw, 1.6rem)"
+              >
+                PC1 ≈ (1.00, 0.01)
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="card note"
+            data-s
+            style="max-width: 1000px; margin: 16px auto 0"
+          >
+            <span class="badge">مشکل</span>
+            <p>
+              فقط واحد عوض شد، ولی PC1 تقریباً روی محور مطالعه افتاد و
+              <b>۹۹.۹۹٪</b> واریانس را به خودش اختصاص داد. PCA فقط «بزرگی»
+              واریانس را می‌بیند و آن به واحد بستگی دارد.
+            </p>
+          </div>
+
+          <div
+            class="card def"
+            data-s
+            style="max-width: 1000px; margin: 14px auto 0"
+          >
+            <span class="badge">راه‌حل: استانداردسازی</span>
+            <p>
+              هر ستون را مرکز کن و بر <b>انحراف معیارش</b> تقسیم کن:
+              <span class="im">z = (x − x&#772;) / σ</span>. آن‌وقت C همان
+              <b>ماتریس همبستگی</b> می‌شود، یعنی
+              <span class="im"
+                >C =
+                <span class="mat" style="--cols: 2"
+                  ><span>1</span><span>0.8</span><span>0.8</span
+                  ><span>1</span></span
+                ></span
+              >
+              و جواب برای ساعت و دقیقه <b>یکسان</b> است (<span class="im"
+                >λ = 1.8 , 0.2</span
+              >).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 23 — محدودیت‌های PCA -->
+      <section
+        class="slide"
+        data-index="22"
+        aria-label="اسلاید ۲۳: محدودیت‌های PCA"
+      >
+        <div class="slide-inner">
+          <p class="eyebrow" data-d>بخش ۴ · نکته‌ها و محدودیت‌ها</p>
+          <h2 class="title" data-d>محدودیت‌های PCA</h2>
+
+          <div class="grid2" style="margin-top: 14px">
+            <div class="card ex" data-s>
+              <span class="badge">۱ · فقط روابط خطی</span>
+              <p>
+                PCA فقط «خط راست» می‌بیند. داده‌ای که روی یک دایره یا مارپیچ
+                قرار دارد با هیچ محور مستقیمی خلاصه نمی‌شود. برای این حالت‌ها
+                روش‌هایی مثل Kernel PCA و t-SNE وجود دارد.
+              </p>
+            </div>
+            <div class="card ex" data-s>
+              <span class="badge">۲ · حساس به داده‌ی پرت</span>
+              <p>
+                یک نقطه‌ی خیلی دورافتاده، واریانس را بزرگ می‌کند و می‌تواند PC1
+                را به سمت خودش بکشد؛ پس قبل از PCA داده‌های پرت را بررسی کن.
+              </p>
+            </div>
+            <div class="card ex" data-s>
+              <span class="badge">۳ · بدون نظارت</span>
+              <p>
+                PCA از برچسب کلاس‌ها استفاده نمی‌کند. جهتِ بیشترین پراکندگی
+                لزوماً بهترین جهت برای جدا کردن کلاس‌ها نیست (برای آن روشی مثل
+                LDA وجود دارد).
+              </p>
+            </div>
+            <div class="card ex" data-s>
+              <span class="badge">۴ · تفسیر سخت‌تر</span>
+              <p>
+                هر مؤلفه ترکیبی از همه‌ی ویژگی‌هاست، مثل
+                <span class="im">0.71x + 0.71y</span>؛ معنای مستقیمی مثل «ساعت
+                مطالعه» ندارد.
+              </p>
+            </div>
+          </div>
+
+          <div class="key" data-s>
+            PCA ابزار قدرتمندی است، به شرط اینکه رابطه‌ها تقریباً خطی باشند
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 24 — کاربردها و کد -->
+      <section
+        class="slide"
+        data-index="23"
+        aria-label="اسلاید ۲۴: کاربردها و کد"
+      >
+        <div class="slide-inner">
+          <p class="eyebrow" data-d>بخش ۴ · کاربردها</p>
+          <h2 class="title" data-d>کاربردها و کد</h2>
+
+          <div class="row" style="align-items: stretch; margin-top: 10px">
+            <div class="card note" data-s style="flex: 1 1 200px">
+              <p>
+                <b>فشرده‌سازی تصویر</b><br />نگه داشتن چند مؤلفه‌ی اول به‌جای
+                همه‌ی پیکسل‌ها
+              </p>
+            </div>
+            <div class="card note" data-s style="flex: 1 1 200px">
+              <p>
+                <b>تشخیص چهره</b><br />روش Eigenfaces: بردارهای ویژه‌ی تصویر
+                چهره‌ها
+              </p>
+            </div>
+            <div class="card note" data-s style="flex: 1 1 200px">
+              <p>
+                <b>تجسم داده</b><br />کاهش ده‌ها ویژگی به ۲ یا ۳ بعد برای رسم
+                نمودار
+              </p>
+            </div>
+            <div class="card note" data-s style="flex: 1 1 200px">
+              <p>
+                <b>یادگیری ماشین</b><br />کم کردن ویژگی‌ها و نویز پیش از آموزش
+                مدل
+              </p>
+            </div>
+          </div>
+
+          <pre
+            class="code"
+            data-s
+            style="font-size: clamp(0.78rem, 1.4vw, 1rem)"
+          >
+import numpy as np
+
+X  = np.array([[2, 4], [3, 3], [4, 6], [5, 5], [6, 7]])
+Xc = X - X.mean(axis=0)               # 1) center
+C  = Xc.T @ Xc / (len(X) - 1)         # 2) covariance matrix
+vals, vecs = np.linalg.eigh(C)        # 3) eigenvalues / eigenvectors
+u1 = vecs[:, np.argmax(vals)]         # 4) pick the largest lambda
+Z  = Xc @ u1                          # 5) project
+print(Z.round(2))                     # [-2.12 -2.12  0.71  0.71  2.83]</pre
+          >
+
+          <div
+            class="card note"
+            data-s
+            style="max-width: 900px; margin: 16px auto 0"
+          >
+            <span class="badge">نکته‌ها</span>
+            <p>
+              <code
+                style="
+                  direction: ltr;
+                  unicode-bidi: isolate;
+                  font-family: var(--mono);
+                "
+                >eigh</code
+              >
+              مقدارهای ویژه را از کوچک به بزرگ برمی‌گرداند؛ برای همین بزرگ‌ترین
+              را با
+              <code
+                style="
+                  direction: ltr;
+                  unicode-bidi: isolate;
+                  font-family: var(--mono);
+                "
+                >argmax</code
+              >
+              پیدا کردیم. با sklearn همه‌ی این‌ها یک خط است:
+              <code
+                style="
+                  direction: ltr;
+                  unicode-bidi: isolate;
+                  font-family: var(--mono);
+                "
+                >PCA(n_components=1).fit_transform(X)</code
+              >
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 25 — جمع‌بندی -->
+      <section class="slide" data-index="24" aria-label="اسلاید ۲۵: جمع‌بندی">
+        <div class="slide-inner">
+          <p class="eyebrow" data-d>پایان</p>
+          <h2 class="title" data-d>جمع‌بندی</h2>
+
+          <div class="summary-list" style="margin-top: 14px">
+            <div class="summary-item" data-s>
+              <span>
+                <b>کوواریانس</b> نشان می‌دهد دو ویژگی چقدر هم‌جهت تغییر می‌کنند؛
+                <b>ماتریس کوواریانس</b> همه‌ی این رابطه‌ها را کنار هم می‌گذارد.
+              </span>
+            </div>
+            <div class="summary-item" data-s>
+              <span>
+                <b>بردار ویژه</b> جهتی است که ماتریس فقط آن را کش می‌دهد و
+                <b>مقدار ویژه</b> ضریب این کشش است:
+                <span class="im">A v = λ v</span>
+              </span>
+            </div>
+            <div class="summary-item" data-s>
+              <span>
+                بردارهای ویژه‌ی ماتریس کوواریانس
+                <b>جهت‌های بیشترین پراکندگی</b> داده‌اند و مقدارهای ویژه،
+                اندازه‌ی همان پراکندگی.
+              </span>
+            </div>
+            <div class="summary-item" data-s>
+              <span>
+                <b>PCA:</b> مرکز کن، کوواریانس بساز، بردار ویژه بگیر،
+                بزرگ‌ترین‌ها را نگه دار و داده را روی آن‌ها تصویر کن.
+              </span>
+            </div>
+            <div class="summary-item" data-s>
+              <span
+                >در مثال ما، <b>۲ ویژگی به ۱ ویژگی</b> رسید و <b>۹۰٪</b> اطلاعات
+                ماند.</span
+              >
+            </div>
+          </div>
+
+          <h1
+            class="big"
+            data-s
+            style="font-size: clamp(1.8rem, 3.6vw, 2.8rem); margin-top: 26px"
+          >
+            ممنون از توجه شما
+          </h1>
+          <p class="subtitle" data-s>سؤالی دارید؟</p>
+        </div>
+      </section>
     </main>
 
     <div class="chrome">
